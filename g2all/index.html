@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>مكتب العراب</title><link rel="stylesheet" href="style.css"><style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: #080b12;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.header {
+    padding-top: 45px;
+}
+
+.header h1 {
+    font-size: 38px;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(0, 170, 255, 0.5);
+    margin: 0;
+}
+
+.header hr {
+    width: 65%;
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00aaff, transparent);
+    margin-top: 25px;
+}
+
+.main {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 900px;
+}
+
+#msgs {
+    font-size: 27px;
+    font-weight: bold;
+    color: #aab8ca;
+    line-height: 1.8;
+    text-shadow: 0 0 12px rgba(0, 145, 255, 0.25);
+    margin: 0 0 35px;
+}
+
+/* شريط التحميل */
+
+.progress-container {
+    width: 75%;
+    max-width: 550px;
+    height: 13px;
+    margin: auto;
+    background: #172335;
+    border: 1px solid #263d58;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 145, 255, 0.12);
+}
+
+.progress-bar {
+    width: 35%;
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #0066cc,
+        #00aaff,
+        #61d5ff
+    );
+    box-shadow: 0 0 15px rgba(0, 170, 255, 0.65);
+    animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+    0% {
+        transform: translateX(250%);
+    }
+
+    100% {
+        transform: translateX(-350%);
+    }
+}
+
+.contact-info {
+    position: absolute;
+    bottom: 65px;
+    width: 100%;
+    padding: 0 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: ltr;
+    color: #aab8ca;
+    font-size: 16px;
+}
+
+.contact-info .address {
+    direction: rtl;
+    text-align: right;
+}
+
+.contact-info .whatsapp {
+    direction: rtl;
+    text-align: left;
+    color: #25d366;
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    width: 100%;
+    color: #77869a;
+    font-size: 15px;
+}
+
+</style></head><body><div class="header"><h1>مكتب العراب</h1>
+
+<hr>
+
+</div><div class="main"><h1 id="msgs">
+    جاري تحميل GoldHEN، يرجى الانتظار...
+</h1>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div><div class="contact-info"><div class="whatsapp">
+    واتساب : 07712082333
+</div>
+
+<div class="address">
+    العنوان : شارع المستشفى - مقابل اسواق ابو شيبة مجاور مطعم جومانجي
+</div>
+
+</div><div class="footer">
+    مكتب العراب © 2026 -
+</div><script>
+
+var uaFull = navigator.userAgent;
+
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+
+var isPS4 = match !== null;
+
+var fwVersion = isPS4 ? match[1] : "Unknown";
+
+var fwNum = parseFloat(fwVersion);
+
+function onScriptError() {
+
+    msgs.innerHTML =
+    "تعذر العثور على ملفات التشغيل!<br>" +
+    "امسح بيانات المتصفح وأعد تثبيت ذاكرة التخزين المؤقت.";
+
+}
+
+if (!isPS4) {
+
+    document.addEventListener("DOMContentLoaded", function() {
+
+        msgs.innerHTML =
+        "هذه الصفحة مخصصة لجهاز PS4<br>" +
+        "تدعم إصدارات النظام من 5.05 إلى 14.02";
+
+    });
+
+} else {
+
+    if (window.applicationCache.status == '0') {
+
+        if (fwNum == 5.05 || fwNum == 5.07) {
+
+            window.location.replace("cache505.html");
+
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+
+            window.location.replace("cache700.html");
+
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+
+            window.location.replace("cachewobkot.html");
+
+        } else {
+
+            document.addEventListener("DOMContentLoaded", function() {
+
+                msgs.innerHTML =
+                'إصدار النظام غير مدعوم: <span style="color:#ff5555;">' +
+                fwVersion +
+                '</span>';
+
+            });
+
+        }
+
+    } else {
+
+        if (fwNum == 5.05 || fwNum == 5.07) {
+
+            var script = document.createElement('script');
+
+            script.src = "505/exploit.js";
+
+            script.onerror = onScriptError;
+
+            document.head.appendChild(script);
+
+        }
+
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+
+            var script = document.createElement('script');
+
+            script.type = 'module';
+
+            script.src = "700/alert.js";
+
+            script.onerror = onScriptError;
+
+            document.head.appendChild(script);
+
+        }
+
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+
+            var script = document.createElement('script');
+
+            script.src = "wobkot/main.js";
+
+            script.onerror = onScriptError;
+
+            script.onload = function () {
+
+                setTimeout(function () {
+
+                    main();
+
+                }, 100);
+
+            };
+
+            document.head.appendChild(script);
+
+        }
+
+        else {
+
+            msgs.innerHTML =
+            "إصدار النظام غير مدعوم: " + fwVersion;
+
+        }
+
+    }
+
+}
+
+</script></body>
+</html>

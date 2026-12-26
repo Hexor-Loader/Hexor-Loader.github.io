@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>مكتب العراب</title><link rel="stylesheet" href="style.css"><style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: #080b12;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.header {
+    padding-top: 45px;
+}
+
+.header h1 {
+    font-size: 38px;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(0, 170, 255, 0.5);
+    margin: 0;
+}
+
+.header hr {
+    width: 65%;
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00aaff, transparent);
+    margin-top: 25px;
+}
+
+.main {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 650px;
+}
+
+.subtitle {
+    color: #aab8ca;
+    font-size: 21px;
+    margin-bottom: 35px;
+}
+
+.btn-multi {
+    width: 100%;
+    max-width: 500px;
+    min-height: 100px;
+    border: 2px solid #009dff;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #10243b, #07518a);
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 145, 255, 0.25);
+    transition: 0.25s;
+}
+
+.btn-multi:hover {
+    background: linear-gradient(135deg, #07518a, #087bc9);
+    box-shadow: 0 0 35px rgba(0, 170, 255, 0.65);
+    transform: scale(1.04);
+}
+
+.btn-multi:active {
+    transform: scale(0.97);
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    width: 100%;
+    color: #77869a;
+    font-size: 15px;
+}
+
+/* معلومات الاتصال أسفل الصفحة */
+.contact-info {
+    position: absolute;
+    bottom: 65px;
+    width: 100%;
+    padding: 0 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: ltr;
+    color: #aab8ca;
+    font-size: 16px;
+}
+
+.contact-info .address {
+    direction: rtl;
+    text-align: right;
+}
+
+.contact-info .whatsapp {
+    direction: rtl;
+    text-align: left;
+    color: #25d366;
+}
+
+</style></head><body><div class="header">
+    <h1 id="msgs">مكتب العراب</h1>
+    <hr>
+</div><div class="main"><div class="subtitle">
+    يدعم من 5 الى 14.02
+</div>
+
+<button
+    class="btn-multi"
+    onmouseover="msgs.innerHTML='مكتب العراب - 07712082333'"
+    onmouseout="msgs.innerHTML='مكتب العراب'"
+    onclick="location.replace('g2all/index.html')">
+
+    تفعيل كولدن هين
+
+</button>
+
+</div><div class="contact-info"><div class="whatsapp">
+    واتساب : 07712082333
+</div>
+
+<div class="address">
+    العنوان : شارع المستشفى - مقابل اسواق ابو شيبة مجاور مطعم جومانجي
+</div>
+
+</div><div class="footer">
+    مكتب العراب © 2026 -
+</div></body>
+</html>

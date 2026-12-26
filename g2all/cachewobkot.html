@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" manifest="wobkot.manifest"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>مكتب العراب</title><link rel="stylesheet" href="style.css"><style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: #080b12;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.header {
+    padding-top: 45px;
+}
+
+.header h1 {
+    font-size: 38px;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(0, 170, 255, 0.5);
+    margin: 0;
+}
+
+.header hr {
+    width: 65%;
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00aaff, transparent);
+    margin-top: 25px;
+}
+
+.main {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 900px;
+}
+
+#msgs {
+    font-size: 27px;
+    font-weight: bold;
+    color: #aab8ca;
+    line-height: 1.8;
+    text-shadow: 0 0 12px rgba(0, 145, 255, 0.25);
+    margin: 0 0 35px;
+}
+
+/* شريط التحميل الحديث */
+
+.progress-container {
+    width: 75%;
+    max-width: 550px;
+    height: 13px;
+    margin: auto;
+    background: #172335;
+    border: 1px solid #263d58;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 145, 255, 0.12);
+}
+
+.progress-bar {
+    width: 35%;
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #0066cc,
+        #00aaff,
+        #61d5ff
+    );
+    box-shadow: 0 0 15px rgba(0, 170, 255, 0.65);
+    animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+    0% {
+        transform: translateX(250%);
+    }
+
+    100% {
+        transform: translateX(-350%);
+    }
+}
+
+/* اكتمال التحميل */
+
+.progress-bar.complete {
+    animation: none;
+    width: 100%;
+    transform: none;
+    background: linear-gradient(90deg, #00a85a, #35e58b);
+    box-shadow: 0 0 15px rgba(0, 220, 120, 0.5);
+}
+
+/* حالة الخطأ */
+
+.progress-bar.error {
+    animation: none;
+    width: 100%;
+    transform: none;
+    background: #e53935;
+    box-shadow: 0 0 15px rgba(229, 57, 53, 0.4);
+}
+
+.contact-info {
+    position: absolute;
+    bottom: 65px;
+    width: 100%;
+    padding: 0 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: ltr;
+    color: #aab8ca;
+    font-size: 16px;
+}
+
+.contact-info .address {
+    direction: rtl;
+    text-align: right;
+}
+
+.contact-info .whatsapp {
+    direction: rtl;
+    text-align: left;
+    color: #25d366;
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    width: 100%;
+    color: #77869a;
+    font-size: 15px;
+}
+
+</style></head><body><script>
+
+history.replaceState(null,null,'index.html');
+var histlength = history.length;
+history.go(-histlength);
+
+function DLProgress(e) {
+
+    window.msgs.innerHTML =
+    "جاري تثبيت ذاكرة التخزين المؤقت، يرجى الانتظار...";
+
+}
+
+function DisplayCacheProgress() {
+
+    var bar = document.getElementById("progressBar");
+
+    bar.classList.remove("error");
+    bar.classList.add("complete");
+
+    window.msgs.innerHTML =
+    "تم تثبيت ذاكرة التخزين المؤقت بنجاح ✔";
+
+    setTimeout(function() {
+
+        window.msgs.innerHTML =
+        "اكتملت عملية التثبيت، قم الآن بإغلاق متصفحك وإعادة فتحه ...";
+
+    }, 2500);
+}
+
+window.applicationCache.addEventListener(
+    "progress",
+    DLProgress,
+    false
+);
+
+window.applicationCache.oncached = function(e) {
+    DisplayCacheProgress();
+};
+
+window.applicationCache.onupdateready = function(e) {
+    DisplayCacheProgress();
+};
+
+window.applicationCache.onerror = function(e) {
+
+    var bar = document.getElementById("progressBar");
+
+    bar.classList.remove("complete");
+    bar.classList.add("error");
+
+    window.msgs.innerHTML =
+    "حدث خطأ أثناء تثبيت ذاكرة التخزين المؤقت!<br>" +
+    "امسح ذاكرة التخزين المؤقت للمتصفح وأعد فتحه ...";
+
+};
+
+</script><div class="header"><h1>مكتب العراب</h1>
+
+<hr>
+
+</div><div class="main"><h1 id="msgs">
+    بدء تثبيت ذاكرة التخزين المؤقت...
+</h1>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div><div class="contact-info"><div class="whatsapp">
+    واتساب : 07712082333
+</div>
+
+<div class="address">
+    العنوان : شارع المستشفى - مقابل اسواق ابو شيبة مجاور مطعم جومانجي
+</div>
+
+</div><div class="footer">
+    مكتب العراب © 2026 -
+</div></body>
+</html>
